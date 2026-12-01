@@ -6,15 +6,7 @@ use App\Models\Course;
 use App\Models\Group;
 use App\Models\User;
 
-/*
-|--------------------------------------------------------------------------
-| Les salles fermées
-|--------------------------------------------------------------------------
-|
-| Du plus global (fermer, lister, rouvrir) au plus simple (validation,
-| autorisations, blocage côté professeur).
-|
-*/
+
 
 test('un administrateur ferme une salle avec un motif', function () {
     $admin = User::factory()->admin()->create();
@@ -102,7 +94,7 @@ test('un étudiant ne peut pas fermer ni rouvrir une salle', function () {
         'reason' => 'Travaux',
     ])->assertForbidden();
 
-    // Il ne peut pas rouvrir une salle déjà fermée.
+
     $this->actingAs($student)->delete(route('admin.closed-rooms.destroy', $closedRoom))->assertForbidden();
 
     $this->assertDatabaseCount('closed_rooms', 1);
