@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\CarbonImmutable;
 use Database\Factories\SpecialDayFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -27,7 +28,7 @@ class SpecialDay extends Model
      */
     public static function inWeekOf(string $monday): Collection
     {
-        $saturday = date('Y-m-d', strtotime($monday.' +5 days'));
+        $saturday = CarbonImmutable::parse($monday)->addDays(5)->toDateString();
 
         return self::query()
             ->whereBetween('date', [$monday, $saturday])

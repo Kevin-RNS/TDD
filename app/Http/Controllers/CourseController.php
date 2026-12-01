@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\CourseChange;
 use App\Enums\Weekday;
 use App\Http\Requests\CourseRequest;
+use App\Models\ClosedRoom;
 use App\Models\Course;
 use App\Models\Group;
 use App\Models\SpecialDay;
@@ -110,6 +111,7 @@ class CourseController extends Controller
             'course' => $course,
             'weekStart' => $weekStart,
             'specialDays' => SpecialDay::inWeekOf($weekStart->toDateString()),
+            'closedRooms' => ClosedRoom::query()->pluck('room'),
             'groups' => Group::query()->withCount('students')->orderBy('name')->get(),
         ]);
     }

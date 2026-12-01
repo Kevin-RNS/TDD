@@ -16,4 +16,8 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
+    ->beforeEach(function () {
+        // Les tests HTTP ne dépendent pas des assets compilés par Vite.
+        $this->withoutVite();
+    })
     ->in('Feature');

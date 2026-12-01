@@ -33,6 +33,7 @@ class AppServiceProvider extends ServiceProvider
         View::addNamespace('pages', resource_path('views/pages'));
 
         Gate::define('manage-special-days', fn (User $user): bool => $user->isAdmin());
+        Gate::define('manage-closed-rooms', fn (User $user): bool => $user->isAdmin());
         Gate::define('manage-groups', fn (User $user): bool => $user->isAdmin());
     }
 

@@ -46,11 +46,21 @@
                     <x-ui.select name="room">
                         <x-ui.option value="">{{ __('Choisir une salle') }}</x-ui.option>
                         @foreach (Room::cases() as $room)
-                            <x-ui.option value="{{ $room->value }}" :selected="$selectedRoom === $room->value">
-                                {{ $room->value }}
+                            @php($isClosed = $closedRooms->contains($room->value))
+                            <x-ui.option
+                                value="{{ $room->value }}"
+                                :selected="$selectedRoom === $room->value"
+                                :disabled="$isClosed && $selectedRoom !== $room->value"
+                            >
+                                {{ $room->value }}{{ $isClosed ? ' · '.__('fermée') : '' }}
                             </x-ui.option>
                         @endforeach
                     </x-ui.select>
+                    @if ($closedRooms->isNotEmpty())
+                        <x-ui.text size="sm" class="text-rose-600 dark:text-rose-400">
+                            {{ __('Les salles marquées « fermée » ne sont pas disponibles pour de nouveaux cours.') }}
+                        </x-ui.text>
+                    @endif
                 </x-ui.field>
 
                 <x-ui.field>
