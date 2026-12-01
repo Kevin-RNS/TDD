@@ -6,8 +6,6 @@ use App\Models\Course;
 use App\Models\Group;
 use App\Models\User;
 
-
-
 test('un administrateur ferme une salle avec un motif', function () {
     $admin = User::factory()->admin()->create();
 
@@ -93,7 +91,6 @@ test('un étudiant ne peut pas fermer ni rouvrir une salle', function () {
         'room' => 'Salle 12',
         'reason' => 'Travaux',
     ])->assertForbidden();
-
 
     $this->actingAs($student)->delete(route('admin.closed-rooms.destroy', $closedRoom))->assertForbidden();
 
